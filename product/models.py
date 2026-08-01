@@ -1,5 +1,6 @@
 from database import Base
-from sqlalchemy import Column,String,Integer
+from sqlalchemy import Column,String,Integer,ForeignKey
+from sqlalchemy.orm import relationship
 
 
 class Product(Base):
@@ -8,4 +9,18 @@ class Product(Base):
     name = Column(String)
     description = Column(String)
     price = Column(Integer)
+    #Adding Foreign Key
+    seller_id=Column(Integer,ForeignKey('sellers.id'))
+    creator = relationship("Seller",back_populates='products')
 
+
+class Seller(Base):
+    __tablename__ = 'sellers'
+    id = Column(Integer,primary_key=True,index = True)
+    username = Column(String)
+    email = Column(String)
+    password = Column(String)
+
+    products = relationship("Product",back_populates="creator")
+
+    
